@@ -199,3 +199,4 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .floater.st{color:#c3cbff}.floater.fi{color:#ff9eb0}.floater.alarm{color:#ff3d55;font-size:20px}
 @keyframes float{from{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-80%) scale(1.15)}to{opacity:0;transform:translate(-50%,-200%) scale(1)}}
 #hand.tight .tag{display:none}
+.seg{flex-wrap:wrap}.seg button{min-width:22%}

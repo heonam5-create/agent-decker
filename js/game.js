@@ -828,16 +828,16 @@
     const st = Snd.state;
     const c = el('div', 'settings', `<h2>소리 설정</h2>
       <div class="srow"><span>배경음악</span><div class="seg" id="segBgm">
-        <button data-v="acoustic">어쿠스틱 정원</button><button data-v="piano">피아노 정원</button><button data-v="off">끄기</button></div></div>
-      <div class="srow"><span>배경음 볼륨</span><input type="range" id="volBgm" min="0" max="1" step="0.05" value="${st.bgmVol}"></div>
-      <div class="srow"><span>효과음 볼륨</span><input type="range" id="volSfx" min="0" max="1" step="0.05" value="${st.sfxVol}"></div>`);
+        <button data-v="stealth">비밀 작전</button><button data-v="mission">임무 수행</button><button data-v="action">스파이 액션</button><button data-v="off">끄기</button></div></div>
+      <div class="srow"><span>배경음 볼륨 <b id="vbN">${Math.round(st.bgmVol * 100)}</b></span><input type="range" id="volBgm" min="0" max="100" step="1" value="${Math.round(st.bgmVol * 100)}"></div>
+      <div class="srow"><span>효과음 볼륨 <b id="vsN">${Math.round(st.sfxVol * 100)}</b></span><input type="range" id="volSfx" min="0" max="100" step="1" value="${Math.round(st.sfxVol * 100)}"></div>`);
     openModal(c, []);
     const seg = $('#segBgm');
     const upd = () => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === Snd.state.bgm));
     seg.querySelectorAll('button').forEach(b => b.onclick = () => { Snd.unlock(); Snd.setBgm(b.dataset.v); upd(); });
     upd();
-    $('#volBgm').oninput = e => Snd.setBgmVol(+e.target.value);
-    $('#volSfx').oninput = e => Snd.setSfxVol(+e.target.value);
+    $('#volBgm').oninput = e => { Snd.setBgmVol(e.target.value / 100); $('#vbN').textContent = e.target.value; };
+    $('#volSfx').oninput = e => { Snd.setSfxVol(e.target.value / 100); $('#vsN').textContent = e.target.value; };
     $('#volSfx').onchange = () => Snd.draw();
   }
 

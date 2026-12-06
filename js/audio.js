@@ -2,9 +2,9 @@
 (function (G) {
   'use strict';
   const SFX = ['draw1', 'draw2', 'draw3', 'place', 'flip', 'chip', 'shuffle', 'riffle', 'riffle2', 'slide'];
-  const BGM = { acoustic: { file: 'bgm_acoustic.mp3', ko: '어쿠스틱 정원' }, piano: { file: 'bgm_piano.mp3', ko: '피아노 정원' } };
-  const LS = 'agentDecker.sound';
-  const st = Object.assign({ bgm: 'acoustic', bgmVol: 0.45, sfxVol: 0.85 }, (() => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } })());
+  const BGM = { stealth: { file: 'bgm_stealth.mp3', ko: '비밀 작전' }, mission: { file: 'bgm_mission.mp3', ko: '임무 수행' }, action: { file: 'bgm_action.mp3', ko: '스파이 액션' } };
+  const LS = 'agentDecker.sound2';
+  const st = Object.assign({ bgm: 'stealth', bgmVol: 0.3, sfxVol: 0.85 }, (() => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } })());
   let ctx = null, sfxGain = null, bgmGain = null, buffers = {}, bgmEl = null, bgmNode = null, unlocked = false;
   const lastPlay = {};
 
